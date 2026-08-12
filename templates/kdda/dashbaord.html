@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} {{ title }} {% endblock %}
+{% block content %}
+<div class="px-12 py-10 space-y-12">
+	<!-- Hero Balance Displays: Sovereign Ledger Style -->
+	<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+		<a href="{% url 'kdda:association-opening-update' opening.id %}">
+			<div
+				class="bg-surface-container-lowest p-8 rounded-xl editorial-shadow group hover:bg-primary transition-all duration-300"
+			>
+				<p
+					class="text-label text-on-surface-variant font-medium mb-4 group-hover:text-primary-fixed"
+				>
+					Opening Cash in Bank
+				</p>
+				<h3
+					class="font-headline font-extrabold text-display-sm text-primary group-hover:text-on-primary tracking-tight"
+				>
+					₹{{ starting_bank_balance_whole }}.<span
+						class="text-2xl opacity-60"
+						>{{ starting_bank_balance_decimal }}</span
+					>
+				</h3>
+				<div class="mt-6 flex items-center gap-2 text-tertiary-fixed-dim">
+					<span
+						class="material-symbols-outlined text-sm"
+						data-icon="trending_up"
+						>trending_up</span
+					>
+					<span class="text-xs font-semibold tracking-wider"
+						>VERIFIED {{ opening.created_at|date:"F d, Y"|upper }}</span
+					>
+				</div>
+			</div>
+		</a>
+		<div
+			class="bg-surface-container-lowest p-8 rounded-xl editorial-shadow group hover:bg-primary transition-all duration-300"
+		>
+			<p
+				class="text-label text-on-surface-variant font-medium mb-4 group-hover:text-primary-fixed"
+			>
+				Opening Cash in Hand
+			</p>
+			<h3
+				class="font-headline font-extrabold text-display-sm text-primary group-hover:text-on-primary tracking-tight"
+			>
+				₹{{ starting_balance_inHand_whole }}.<span
+					class="text-2xl opacity-60"
+					>{{ starting_balance_inHand_decimal }}</span
+				>
+			</h3>
+			<div
+				class="mt-6 flex items-center gap-2 text-on-surface-variant group-hover:text-primary-fixed"
+			>
+				<span
+					class="material-symbols-outlined text-sm"
+					data-icon="history"
+					>history</span
+				>
+				<span class="text-xs font-semibold tracking-wider uppercase"
+					>Last updated {{ opening.created_at }}</span
+				>
+			</div>
+		</div>
+		<div
+			class="bg-primary p-8 rounded-xl shadow-2xl shadow-primary/20 relative overflow-hidden"
+		>
+			<div
+				class="absolute -right-10 -top-10 w-40 h-40 bg-primary-container rounded-full opacity-20 blur-3xl"
+			></div>
+			<p class="text-label text-primary-fixed font-medium mb-4">
+				Current Cash in Bank
+			</p>
+			<h3
+				class="font-headline font-extrabold text-display-sm text-on-primary tracking-tight"
+			>
+				₹{{ bank_balance_exp_whole }}.<span class="text-2xl opacity-60">{{ bank_balance_exp_decimal }}</span>
+			</h3>
+			<div class="mt-6 flex items-center gap-2 text-tertiary-fixed">
+				<span
+					class="material-symbols-outlined text-sm"
+					data-icon="arrow_upward"
+					>arrow_upward</span
+				>
+				<span class="text-xs font-semibold tracking-wider"
+					>+{{ percentage|floatformat:1 }}% FROM OPENING</span
+				>
+			</div>
+		</div>
+	</section>
+	<!-- Main Analytics & Interaction Grid -->
+	<section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+		<!-- Income vs Expense Visualization (Large Column) -->
+		<div class="lg:col-span-8 space-y-8">
+			<div class="flex justify-between items-end">
+				<div class="space-y-1">
+					<h4
+						class="font-headline text-2xl font-extrabold text-primary"
+					>
+						Financial Flow
+					</h4>
+					<p class="text-on-surface-variant text-sm">
+						Income and expenses over the last 30 days
+					</p>
+				</div>
+				<div class="flex gap-4">
+					<div class="flex items-center gap-2">
+						<span
+							class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"
+						></span>
+						<span class="text-xs font-bold text-on-surface"
+							>INCOME</span
+						>
+					</div>
+					<div class="flex items-center gap-2">
+						<span class="w-3 h-3 rounded-full bg-error"></span>
+						<span class="text-xs font-bold text-on-surface"
+							>EXPENSES</span
+						>
+					</div>
+				</div>
+			</div>
+			<!-- Custom Visual Chart (Bento Style) -->
+			<div
+				class="bg-surface-container-low h-80 rounded-2xl flex items-end justify-between px-12 py-8 relative"
+			>
+				<div
+					class="absolute inset-0 flex flex-col justify-between py-8 px-12 opacity-10 pointer-events-none"
+				>
+					<div class="border-b border-on-surface"></div>
+					<div class="border-b border-on-surface"></div>
+					<div class="border-b border-on-surface"></div>
+					<div class="border-b border-on-surface"></div>
+				</div>
+				<!-- Mock Bars -->
+				<div
+					class="w-16 bg-tertiary-fixed-dim rounded-t-lg h-3/5 relative group"
+				>
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$12k
+					</div>
+				</div>
+				<div class="w-16 bg-error rounded-t-lg h-2/5 relative group">
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$8k
+					</div>
+				</div>
+				<div
+					class="w-16 bg-tertiary-fixed-dim rounded-t-lg h-5/6 relative group"
+				>
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$18k
+					</div>
+				</div>
+				<div class="w-16 bg-error rounded-t-lg h-3/5 relative group">
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$12k
+					</div>
+				</div>
+				<div
+					class="w-16 bg-tertiary-fixed-dim rounded-t-lg h-4/5 relative group"
+				>
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$16k
+					</div>
+				</div>
+				<div class="w-16 bg-error rounded-t-lg h-2/6 relative group">
+					<div
+						class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded hidden group-hover:block"
+					>
+						$6k
+					</div>
+				</div>
+			</div>
+			<!-- Recent Activity Section -->
+			<div class="space-y-6 pt-6">
+				<div class="flex justify-between items-center">
+					<h4 class="font-headline text-xl font-bold text-primary">
+						Recent Transactions
+					</h4>
+					<a href="{% url 'kdda:association-transaction' %}">
+						<button
+							class="text-sm font-bold text-primary-container hover:underline"
+						>
+							View All
+						</button>
+					</a>
+				</div>
+				<div class="space-y-4">
+					<!-- Transaction Item -->
+					{% for transaction in transactions %}
+						<div
+							class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between editorial-shadow border border-transparent hover:border-outline-variant/20 transition-all"
+						>
+							<div class="flex items-center gap-5">
+								{% if transaction.transaction_type == 'income' %}
+								<div
+									class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant"
+								>
+									<span
+										class="material-symbols-outlined"
+										data-icon="payments"
+										>payments</span
+									>
+								</div>
+								{% elif transaction.transaction_type == 'expense' %}
+								<div
+									class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container"
+								>
+									<span
+										class="material-symbols-outlined"
+										data-icon="receipt"
+										>receipt</span
+									>
+								</div>
+								{% endif %}
+								<div>
+									<p class="font-bold text-on-surface">
+										{{ transaction.title }}
+									</p>
+									<p
+										class="text-xs text-on-surface-variant font-medium capitalize"
+									>
+										{{ transaction.transaction_date }} • {{ transaction.details }} {{ transaction.transaction_type }}
+									</p>
+								</div>
+							</div>
+							<div class="text-right">
+								{% if transaction.transaction_type == 'income' %}
+								<p
+									class="font-headline font-bold text-on-tertiary-container"
+								>
+									+ ₹ {{ transaction.amount }}
+								</p>
+								{% elif transaction.transaction_type == 'expense' %}
+								<p class="font-headline font-bold text-error">
+									- ₹ {{ transaction.amount }}
+								</p>
+								{% endif %}
+								<p
+									class="text-[10px] text-on-surface-variant uppercase tracking-tighter"
+								>
+									{{ transaction.transaction_mode }}
+								</p>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+		<!-- Quick Entry Section (Sidebar Column) -->
+		<div class="lg:col-span-4 space-y-8">
+			<div
+				class="bg-primary-container text-on-primary-container p-8 rounded-2xl relative overflow-hidden group"
+			>
+				<div class="relative z-10 space-y-4">
+					<div
+						class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"
+					>
+						<span
+							class="material-symbols-outlined"
+							data-icon="insights"
+							>insights</span
+						>
+					</div>
+					<h5 class="font-headline font-bold text-lg leading-tight">
+						Monthly Insights Report is ready.
+					</h5>
+					<p class="text-sm opacity-80">
+						Your savings increased by 8.4% compared to last quarter.
+					</p>
+					<button
+						class="text-xs font-bold underline decoration-white/30 hover:decoration-white transition-all uppercase tracking-widest"
+					>
+						Download PDF
+					</button>
+				</div>
+				<div
+					class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500"
+				>
+					<span
+						class="material-symbols-outlined text-[120px]"
+						data-icon="auto_graph"
+						>auto_graph</span
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+{% endblock content %}

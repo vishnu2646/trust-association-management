@@ -1,0 +1,493 @@
+<!doctype html>
+
+<html class="light" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+		<title>Opening Information | Editorial Ledger</title>
+		<!-- Material Symbols -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Google Fonts -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Tailwind CSS -->
+		<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+		<script id="tailwind-config">
+			tailwind.config = {
+				darkMode: "class",
+				theme: {
+					extend: {
+						colors: {
+							"on-primary": "#ffffff",
+							"inverse-surface": "#2d3133",
+							"secondary-fixed-dim": "#b3cad4",
+							"on-surface": "#191c1e",
+							"secondary-fixed": "#cfe6f1",
+							"surface-dim": "#d8dadc",
+							"surface-variant": "#e0e3e5",
+							outline: "#747780",
+							"on-tertiary-fixed": "#002113",
+							"primary-container": "#00207c",
+							"on-primary-fixed": "#001355",
+							"tertiary-fixed-dim": "#71dba6",
+							"primary-fixed": "#dde1ff",
+							"inverse-primary": "#b8c3ff",
+							"surface-container-low": "#f2f4f6",
+							"on-tertiary-fixed-variant": "#005235",
+							"surface-container-lowest": "#ffffff",
+							"error-container": "#ffdad6",
+							"on-secondary-fixed-variant": "#344a52",
+							"primary-fixed-dim": "#b8c3ff",
+							"on-secondary": "#ffffff",
+							"inverse-on-surface": "#eff1f3",
+							error: "#ba1a1a",
+							"tertiary-container": "#00331f",
+							"on-tertiary": "#ffffff",
+							"on-primary-fixed-variant": "#0035bd",
+							background: "#f7f9fb",
+							"on-error-container": "#93000a",
+							"on-error": "#ffffff",
+							tertiary: "#001c0f",
+							secondary: "#4c626b",
+							"outline-variant": "#c4c6d0",
+							"on-secondary-fixed": "#071e26",
+							"on-surface-variant": "#43474f",
+							"surface-tint": "#1d4ce7",
+							primary: "#00104b",
+							"on-secondary-container": "#50666f",
+							"on-background": "#191c1e",
+							"on-tertiary-container": "#37a575",
+							"on-primary-container": "#718bff",
+							surface: "#f7f9fb",
+							"secondary-container": "#cce3ee",
+							"surface-container-high": "#e6e8ea",
+							"surface-bright": "#f7f9fb",
+							"tertiary-fixed": "#8df7c1",
+							"surface-container": "#eceef0",
+							"surface-container-highest": "#e0e3e5",
+						},
+						borderRadius: {
+							DEFAULT: "0.125rem",
+							lg: "0.25rem",
+							xl: "0.5rem",
+							full: "0.75rem",
+						},
+						fontFamily: {
+							headline: ["Manrope"],
+							display: ["Manrope"],
+							body: ["Public Sans"],
+							label: ["Public Sans"],
+						},
+					},
+				},
+			};
+		</script>
+		<style>
+			.material-symbols-outlined {
+				font-variation-settings:
+					"FILL" 0,
+					"wght" 400,
+					"GRAD" 0,
+					"opsz" 24;
+			}
+			body {
+				font-family: "Public Sans", sans-serif;
+				background-color: #f7f9fb;
+			}
+			.glass-panel {
+				background: rgba(255, 255, 255, 0.8);
+				backdrop-filter: blur(20px);
+			}
+			.editorial-shadow {
+				box-shadow: 0 24px 48px -12px rgba(25, 28, 30, 0.06);
+			}
+			input:focus {
+				outline: none;
+				box-shadow: 0 0 0 2px #1d4ce7;
+			}
+		</style>
+	</head>
+	<body class="bg-surface text-on-surface overflow-x-hidden min-h-screen">
+		<!-- TopAppBar from JSON -->
+		<header
+			class="sticky top-0 flex justify-between items-center w-full px-12 h-20 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl z-50"
+		>
+			<div
+				class="font-['Manrope'] font-black text-2xl text-blue-950 dark:text-white tracking-tighter"
+			>
+				Editorial Ledger
+			</div>
+			<div class="flex items-center gap-8">
+				<div class="flex items-center gap-4">
+					<button
+						class="material-symbols-outlined text-slate-500 hover:bg-slate-200/50 p-2 rounded-full transition-colors"
+						data-icon="account_balance_wallet"
+					>
+						account_balance_wallet
+					</button>
+					<button
+						class="material-symbols-outlined text-slate-500 hover:bg-slate-200/50 p-2 rounded-full transition-colors"
+						data-icon="payments"
+					>
+						payments
+					</button>
+					<button
+						class="material-symbols-outlined text-slate-500 hover:bg-slate-200/50 p-2 rounded-full transition-colors"
+						data-icon="notifications"
+					>
+						notifications
+					</button>
+				</div>
+				<div
+					class="h-10 w-10 overflow-hidden rounded-full border border-outline-variant/20"
+				>
+					<img
+						class="w-full h-full object-cover"
+						data-alt="A professional business portrait of a financial executive in a high-rise office. The lighting is crisp and natural, highlighting a clean editorial look with soft blue tones in the background. High contrast and premium photography style, conveying authority and trust."
+						src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnYSjr85EywCRNcP7SrG6j0qS5L0bbuf_TM3Y5ZyjVRknv8xJ5pfSo_9G1ec8MQ8toTA3nlQ0iTViZAlDSWNPNqf4SDUa0jHK9iaxYdOAe_XyK773osY9_Cc_LgLuCNWMYIhy41hVDjP5FACOMAE7BHaFxam4B-zjPZDR3gQXRgnAKv8h5jNLTNvVgo35WZ1kr4XdZ80iaUuwwQ7ozMJmVA7Ehv26LzdfGRi2d_MDONmtwwGA0aesN"
+					/>
+				</div>
+			</div>
+		</header>
+		<main
+			class="max-w-[1440px] mx-auto px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-16 items-start"
+		>
+			<!-- Left: Onboarding Narrative -->
+			<div class="lg:col-span-5 space-y-12">
+				<section class="space-y-6">
+					<span
+						class="text-primary font-label font-bold tracking-widest uppercase text-xs"
+						>Onboarding Step 01</span
+					>
+					<h1
+						class="font-display font-extrabold text-6xl lg:text-7xl text-primary leading-[1.1] tracking-tighter"
+					>
+						Opening <br />Information
+					</h1>
+					<p
+						class="font-body text-xl text-on-surface-variant leading-relaxed max-w-md"
+					>
+						Establish the bedrock of your trust. By recording your
+						initial balances, we create an immutable starting point
+						for your sovereign financial journey.
+					</p>
+				</section>
+				<!-- Descriptive Editorial Image -->
+				<div
+					class="relative group aspect-[4/3] rounded-xl overflow-hidden editorial-shadow"
+				>
+					<img
+						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+						data-alt="A minimalist architectural photograph of a sleek, white marble staircase spiraling upwards. The scene is bathed in cool, diffused morning light with deep navy blue shadows. The atmosphere is quiet, sophisticated, and implies a solid structural foundation, mirroring the concept of financial security and trust establishment."
+						src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Qlotanf6QrRoxy8WPzMaw6FFcKeQHXIdwPah08X0VtBxqbF6wKHs4ulmM4vkcwhc9jHwhyip4x4Sew7I8F_V3dIH2OyLJAsYKkuT2Z5S6b_NRVN8BWCx0SMNdDhR5oq88mfISTTKK9o3I2nIq1loA4mOR7f2zoD6CpYrYdKFUyi0ZQJ__u24H7scwMq5cuctywy_bsuHNRmjm1yzIFRYLh6IqBSQRcfickjOFWMn3J5lSfoWGM_n"
+					/>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"
+					></div>
+					<div class="absolute bottom-6 left-6 text-on-primary">
+						<p
+							class="font-display font-bold text-lg tracking-tight"
+						>
+							The Foundation of Accuracy
+						</p>
+						<p
+							class="font-body text-xs opacity-80 uppercase tracking-widest mt-1"
+						>
+							Institutional Standards
+						</p>
+					</div>
+				</div>
+			</div>
+			<!-- Right: Setup Form -->
+			<div class="lg:col-span-7">
+				<div
+					class="bg-surface-container-lowest p-12 lg:p-16 rounded-xl editorial-shadow space-y-12"
+				>
+					<div class="space-y-2">
+						<h2
+							class="font-display font-bold text-2xl text-primary tracking-tight"
+						>
+							Initial Balance Setup
+						</h2>
+						<p class="text-on-surface-variant font-body">
+							Enter the current liquidated value for each
+							category.
+						</p>
+					</div>
+					<form
+						method="POST"
+						action="{% url 'kdda:association-opening' %}"
+					>
+						{% csrf_token %}
+
+						<!-- Financial Year Field -->
+						<div class="my-4">
+							<label
+								class="flex justify-between items-center group"
+								for="financial_year"
+							>
+								<span
+									class="font-display font-bold text-sm text-primary tracking-wide"
+									>Financial Year</span
+								>
+								<span
+									class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors"
+									>calendar_today</span
+								>
+							</label>
+							<input
+								class="w-full h-20 px-6 bg-surface-container-high border-none rounded-xl font-display text-2xl text-primary transition-all placeholder:text-outline-variant/40"
+								id="financial_year"
+								placeholder="e.g. May 2025 - Apr 2026"
+								type="text"
+								name="financial_year"
+								required
+								value="{{ opening.financial_year }}"
+							/>
+						</div>
+
+						<!-- Cash at Bank (Expense) -->
+						<div class="my-4">
+							<label
+								class="flex justify-between items-center group"
+								for="cash_at_bank_exp"
+							>
+								<span
+									class="font-display font-bold text-sm text-primary tracking-wide"
+									>Cash at Bank (Expense/Operating)</span
+								>
+								<span
+									class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors"
+									>info</span
+								>
+							</label>
+							<div class="relative flex items-center">
+								<span
+									class="absolute left-6 font-display font-bold text-2xl text-outline-variant"
+									>₹</span
+								>
+								<input
+									class="w-full h-20 pl-12 pr-6 bg-surface-container-high border-none rounded-xl font-display text-2xl text-primary transition-all placeholder:text-outline-variant/40"
+									id="cash_at_bank_exp"
+									placeholder="0.00"
+									step="0.01"
+									type="number"
+									name="cash_at_bank_exp"
+									value="{{ opening.closing_balance }}"
+								/>
+							</div>
+						</div>
+
+						<!-- Cash in Hand -->
+						<div class="my-4">
+							<label
+								class="flex justify-between items-center group"
+								for="cash_in_hand"
+							>
+								<span
+									class="font-display font-bold text-sm text-primary tracking-wide"
+									>Cash in Hand</span
+								>
+								<span
+									class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors"
+									>payments</span
+								>
+							</label>
+							<div class="relative flex items-center">
+								<span
+									class="absolute left-6 font-display font-bold text-2xl text-outline-variant"
+									>₹</span
+								>
+								<input
+									class="w-full h-20 pl-12 pr-6 bg-surface-container-high border-none rounded-xl font-display text-2xl text-primary transition-all placeholder:text-outline-variant/40"
+									id="cash_in_hand"
+									placeholder="0.00"
+									step="0.01"
+									type="number"
+									name="cash_in_hand"
+									value="{{ opening.starting_balance_inHand }}"
+								/>
+							</div>
+						</div>
+
+						<!-- Cash at Bank (Income) -->
+						<div class="my-4">
+							<label
+								class="flex justify-between items-center group"
+								for="cash_at_bank"
+							>
+								<span
+									class="font-display font-bold text-sm text-primary tracking-wide"
+									>Cash at Bank (Income/Revenue)</span
+								>
+								<span
+									class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors"
+									>account_balance</span
+								>
+							</label>
+							<div class="relative flex items-center">
+								<span
+									class="absolute left-6 font-display font-bold text-2xl text-outline-variant"
+									>₹</span
+								>
+								<input
+									class="w-full h-20 pl-12 pr-6 bg-surface-container-high border-none rounded-xl font-display text-2xl text-primary transition-all placeholder:text-outline-variant/40"
+									id="cash_at_bank"
+									placeholder="0.00"
+									step="0.01"
+									type="number"
+									name="cash_at_bank"
+									value="{{ opening.starting_bank_balance }}"
+								/>
+							</div>
+						</div>
+
+						<!-- Submit Button -->
+						<div class="pt-8">
+							<button
+								class="w-full h-20 bg-primary text-on-primary rounded-xl font-display font-bold text-lg tracking-tight hover:bg-primary-container transition-all flex items-center justify-center gap-3 active:scale-[0.98] duration-200 shadow-xl shadow-primary/20"
+								type="submit"
+							>
+								{% if is_edit %} Update {% else %} Save {% endif %} Initial Balances
+								<span class="material-symbols-outlined"
+									>arrow_forward</span
+								>
+							</button>
+							<p
+								class="text-center text-outline text-xs mt-6 font-body uppercase tracking-widest"
+							>
+								Balances will be locked upon confirmation to
+								maintain audit integrity.
+							</p>
+						</div>
+					</form>
+				</div>
+				<!-- Contextual Insight Grid (Asymmetric) -->
+				<div class="grid grid-cols-2 gap-6 mt-8">
+					<div
+						class="bg-secondary-container/30 p-6 rounded-xl border-none"
+					>
+						<span
+							class="material-symbols-outlined text-on-secondary-container mb-3"
+							data-icon="verified_user"
+							>verified_user</span
+						>
+						<h4
+							class="font-display font-bold text-on-secondary-container text-sm"
+						>
+							Audit Prepared
+						</h4>
+						<p
+							class="text-xs text-on-secondary-fixed-variant leading-relaxed mt-2 font-body"
+						>
+							Compliant with standard ledger practices for
+							high-net-worth entity trusts.
+						</p>
+					</div>
+					<div
+						class="bg-tertiary-fixed/20 p-6 rounded-xl border-none flex flex-col justify-end"
+					>
+						<span
+							class="material-symbols-outlined text-on-tertiary-container mb-3"
+							data-icon="bolt"
+							>bolt</span
+						>
+						<h4
+							class="font-display font-bold text-on-tertiary-container text-sm"
+						>
+							Real-time Sync
+						</h4>
+						<p
+							class="text-xs text-on-tertiary-fixed-variant leading-relaxed mt-2 font-body"
+						>
+							Balances are instantly projected into your dashboard
+							analytics.
+						</p>
+					</div>
+				</div>
+			</div>
+		</main>
+		<!-- Background Decorative Element -->
+		<div
+			class="fixed top-0 right-0 -z-10 w-1/3 h-full opacity-5 pointer-events-none"
+		>
+			<svg class="w-full h-full" viewbox="0 0 100 100">
+				<path
+					class="text-primary"
+					d="M0,0 L100,0 L100,100 Z"
+					fill="currentColor"
+				></path>
+			</svg>
+		</div>
+		<script>
+			document
+				.getElementById("setup-form")
+				.addEventListener("submit", function (e) {
+					e.preventDefault();
+					const btn = e.target.querySelector("button");
+					const originalHtml = btn.innerHTML;
+
+					// Micro-interaction: Success State
+					btn.innerHTML = `<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Syncing...`;
+					btn.classList.add("opacity-80", "pointer-events-none");
+
+					setTimeout(() => {
+						btn.innerHTML = `<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Balances Secured`;
+						btn.classList.remove("bg-primary");
+						btn.classList.add(
+							"bg-tertiary-container",
+							"text-on-tertiary-container",
+						);
+						// Reset after 2 seconds for demo
+						setTimeout(() => {
+							btn.innerHTML = originalHtml;
+							btn.classList.remove(
+								"bg-tertiary-container",
+								"text-on-tertiary-container",
+								"opacity-80",
+								"pointer-events-none",
+							);
+							btn.classList.add("bg-primary");
+						}, 2000);
+					}, 1500);
+				});
+
+			// Dynamic highlight on inputs
+			const inputs = document.querySelectorAll("input");
+			inputs.forEach((input) => {
+				input.addEventListener("focus", () => {
+					input.parentElement.parentElement.classList.add(
+						"scale-[1.01]",
+					);
+				});
+				input.addEventListener("blur", () => {
+					input.parentElement.parentElement.classList.remove(
+						"scale-[1.01]",
+					);
+				});
+			});
+		</script>
+
+		<script>
+			document.querySelectorAll(".toast").forEach((toast, index) => {
+				// Stagger dismissal slightly so multiple toasts don't vanish in sync
+				const delay = 4000 + index * 300;
+				setTimeout(() => {
+					toast.classList.add("toast-hide");
+					toast.addEventListener("animationend", () =>
+						toast.remove(),
+					);
+				}, delay);
+			});
+		</script>
+	</body>
+</html>

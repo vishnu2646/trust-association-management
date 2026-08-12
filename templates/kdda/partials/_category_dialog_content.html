@@ -1,0 +1,66 @@
+<div class="dialog-header">
+	<h2 id="dialog-title"></h2>
+	<button type="button" class="dialog-close" onclick="categoryDialog.close()">
+		✕
+	</button>
+</div>
+
+<div class="dialog-body">
+	<form
+		method="post"
+		action="{% url 'kdda:association-categories' %}"
+		class="space-y-6"
+		id="category-form"
+	>
+		{% csrf_token %}
+		<input type="hidden" name="action" id="form-action" value="create" />
+		<input
+			type="hidden"
+			name="category_id"
+			id="form-category-id"
+			value=""
+		/>
+
+		<div class="space-y-2">
+			<label class="text-sm font-bold text-blue-950 px-1"
+				>Category Name</label
+			>
+			<input
+				name="transaction_name"
+				id="form-transaction-name"
+				class="w-full bg-surface-container-low border-none h-14 px-6 rounded-xl font-body focus:ring-2 focus:ring-primary/10 placeholder-slate-400"
+				placeholder="e.g. Consulting Fees"
+				type="text"
+				required
+				autocomplete="off"
+			/>
+		</div>
+		<div class="space-y-2">
+			<label class="text-sm font-bold text-blue-950 px-1"
+				>Category Type</label
+			>
+			<select
+				name="transaction_type"
+				id="form-transaction-type"
+				class="w-full bg-surface-container-low border-none h-14 px-6 rounded-xl font-body focus:ring-2 focus:ring-primary/10"
+			>
+				<option value="income">Inward Flow (Income)</option>
+				<option value="expense">Outward Flow (Expense)</option>
+			</select>
+		</div>
+		<div class="pt-4 flex flex-col gap-3">
+			<button
+				class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20"
+				type="submit"
+			>
+				Save Category
+			</button>
+		</div>
+	</form>
+</div>
+
+<div class="dialog-footer">
+	<button class="btn-danger" type="button" onclick="categoryDialog.close()">
+		Cancel
+	</button>
+</div>

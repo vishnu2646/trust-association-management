@@ -1,0 +1,28 @@
+{% load static %}
+
+<header class="sticky top-0 flex justify-between items-center w-full px-8 md:px-12 h-20 bg-slate-50/80 backdrop-blur-xl z-50">
+    <div class="flex items-center">
+        <h2 class="font-['Manrope'] font-bold tracking-tight text-blue-900 text-xl">Transactions</h2>
+    </div>
+    <div class="flex items-center gap-6">
+        <div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border-none">
+            <span class="material-symbols-outlined text-slate-400 text-xl mr-2">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-body" placeholder="Search entries..." type="text"/>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+            </button>
+            <button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+                <span class="material-symbols-outlined">payments</span>
+            </button>
+            <button class="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors relative">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-primary overflow-hidden ml-2">
+                <img alt="User avatar" class="w-full h-full object-cover" data-alt="Close up portrait of a professional male user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw6ltj4LHXo0qkZzZvyUSm6K7PMM6opZQxFE-fk_oJdNoNcTjfdP5kXHYXBe4xD9eYF-Y7R6WgqpRFPmPCON8UF8GoBfXHG0dw3yhM59_6AcWK8RpawLBzsNeFk5bKTMQAdqthlpaFXaFSqASyUkluJJIzPxZscI54cb4cusiVA37w2-g-D6avj6vzlS8RIQB7oNwZKFaOw8Rpl68iA4tGTz0Y71EKa2Nv4WNCgDP1CptfyjyYnhL_HWUEzlLDIjdrqtXDXu5hmt0"/>
+            </div>
+        </div>
+    </div>
+</header>

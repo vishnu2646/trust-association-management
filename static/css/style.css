@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #f7f9fb;
+    color: #191c1e;
+}
+
+h1, h2, h3 {
+    font-family: 'Manrope', sans-serif;
+}
+
+.editorial-shadow {
+    box-shadow: 0 24px 48px -12px rgba(25, 28, 30, 0.04);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f7f9fb;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e0e3e5;
+    border-radius: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar{
+    display: none;
+}
+
+.category-dialog {
+    width: min(92vw, 520px);
+    max-height: 85vh;
+
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+
+    background: white;
+    color: #0f172a;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, .18),
+        0 8px 20px rgba(0, 0, 0, .08);
+
+    animation: none;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.category-dialog::backdrop {
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+}
+
+.category-dialog[open] {
+    animation: pop .2s ease;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.dialog-body {
+    padding: 2rem;
+    overflow-y: auto;
+    max-height: calc(85vh - 150px);
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+
+    padding: 1.25rem 2rem;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.dialog-close {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.dialog-close:hover {
+    background: #f1f5f9;
+}
+
+.btn-primary,
+.btn-danger {
+    padding: .75rem 1.5rem;
+    border-radius: .75rem;
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    transition: all .2s ease;
+}
+
+/* Save */
+.btn-primary {
+    background: rgb(0, 16, 75);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: rgb(0, 26, 122);
+}
+
+/* Cancel */
+.btn-danger {
+    background: #DC2626;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #B91C1C;
+}
+
+.btn-primary:active,
+.btn-danger:active {
+    transform: scale(.98);
+}
+
+.btn-primary:focus-visible,
+.btn-danger:focus-visible {
+    outline: 3px solid rgba(0, 16, 75, .25);
+    outline-offset: 2px;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: .95;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .category-dialog {
+        width: 96vw;
+        border-radius: 16px;
+    }
+
+    .dialog-header,
+    .dialog-body,
+    .dialog-footer {
+        padding: 1rem;
+    }
+
+    .dialog-footer {
+        flex-direction: column;
+    }
+
+    .dialog-footer button {
+        width: 100%;
+    }
+}
+
+.toast-container {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 380px;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #64748b;
+    animation: toast-in 0.25s ease-out;
+    font-size: 0.9rem;
+}
+
+.toast.toast-hide {
+    animation: toast-out 0.25s ease-in forwards;
+}
+
+.toast-icon {
+    font-size: 1.25rem;
+    line-height: 1.4rem;
+    flex-shrink: 0;
+}
+
+.toast-message {
+    flex: 1;
+    margin: 0;
+    line-height: 1.4;
+    color: #1e293b;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    color: #334155;
+}
+
+.toast-success {
+    border-left-color: #16a34a;
+}
+
+.toast-success .toast-icon {
+    color: #16a34a;
+}
+
+.toast-error {
+    border-left-color: #dc2626;
+}
+
+.toast-error .toast-icon {
+    color: #dc2626;
+}
+
+.toast-warning {
+    border-left-color: #d97706;
+}
+
+.toast-warning .toast-icon {
+    color: #d97706;
+}
+
+.toast-info,
+.toast-debug {
+    border-left-color: #2563eb;
+}
+
+.toast-info .toast-icon,
+.toast-debug .toast-icon {
+    color: #2563eb;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+/* Fullscreen overlay */
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    transition: opacity .3s ease;
+}
+
+/* Glass card */
+.loader-card {
+    min-width: 260px;
+    padding: 32px;
+
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .7);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Spinner */
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    border: 4px solid rgba(0, 16, 75, .15);
+    border-top-color: #00104b;
+
+    animation: spin .8s linear infinite;
+}
+
+.loader {
+    width: fit-content;
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 22px;
+    color: #00104b;
+    clip-path: inset(0 3ch 0 0);
+    animation: l4 1s steps(4) infinite;
+}
+
+.loader:before {
+    content: "Loading..."
+}
+
+@keyframes l4 {
+    to {
+        clip-path: inset(0 -1ch 0 0)
+    }
+}
+
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hide animation */
+.loader-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}

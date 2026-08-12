@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% block title %} {{ title }} {% endblock %}
+{% block content %}
+<div class="p-8 md:p-12 max-w-7xl mx-auto space-y-12">
+	<section class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+		<div>
+			<span class="text-on-tertiary-container font-semibold tracking-widest uppercase text-xs">Financial Audit</span>
+			<h1 class="text-5xl font-extrabold text-primary mt-2 tracking-tighter">
+				Activity Logs
+			</h1>
+		</div>
+		<div class="flex items-center gap-4">
+			<a href="{% url 'kdda:association-transaction-add' 'income' %}">
+				<button class="flex items-center gap-2 px-6 py-4 bg-tertiary-container text-tertiary-fixed rounded-xl font-bold editorial-shadow hover:scale-95 transition-transform">
+					<span class="material-symbols-outlined">add_circle</span>
+					Add Income
+				</button>
+			</a>
+			<a href="{% url 'kdda:association-transaction-add' 'expense' %}">
+				<button class="flex items-center gap-2 px-6 py-4 bg-error text-white rounded-xl font-bold editorial-shadow hover:scale-95 transition-transform">
+					<span class="material-symbols-outlined">do_not_disturb_on</span>
+					Add Expense
+				</button>
+			</a>
+		</div>
+	</section>
+
+	<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+		<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-xl editorial-shadow flex flex-col justify-between">
+			<div>
+				<p class="text-sm font-medium text-slate-400">Total Expenditure</p>
+				<h3 class="text-4xl font-black text-primary mt-2">
+					₹{{ expense_total|floatformat:2|intcomma }}
+				</h3>
+			</div>
+			<div class="mt-8 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+				<span class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-full cursor-pointer whitespace-nowrap">All Time</span>
+				<span class="px-4 py-2 bg-surface-container-high text-slate-500 text-xs font-bold rounded-full cursor-pointer whitespace-nowrap">Last 30 Days</span>
+				<span class="px-4 py-2 bg-surface-container-high text-slate-500 text-xs font-bold rounded-full cursor-pointer whitespace-nowrap">This Quarter</span>
+			</div>
+		</div>
+		<div class="bg-surface-container-low p-8 rounded-xl flex flex-col items-center justify-center text-center">
+			<span class="material-symbols-outlined text-3xl text-tertiary-fixed-dim mb-4">trending_up</span>
+			<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Savings Rate</p>
+			<p class="text-2xl font-black text-primary mt-1">+24.8%</p>
+		</div>
+		<div class="bg-surface-container-high p-8 rounded-xl flex flex-col items-center justify-center text-center">
+			<span class="material-symbols-outlined text-3xl text-error mb-4">filter_list</span>
+			<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Transactions</p>
+			<p class="text-2xl font-black text-primary mt-1">{{ transaction_count }}</p>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<div class="flex items-center justify-between px-6 py-2">
+			<div class="grid grid-cols-12 w-full text-xs font-black uppercase tracking-widest text-slate-400">
+				<div class="col-span-2">Date</div>
+				<div class="col-span-4">Description &amp; Category</div>
+				<div class="col-span-3 text-right">Amount</div>
+				<div class="col-span-3 text-right pr-4">Actions</div>
+			</div>
+		</div>
+
+		<!-- Transactions container -->
+		<div class="space-y-4" id="transactions-container">
+			{% for transaction in transactions %}
+				{% include 'kdda/partials/transaction_row.html' %}
+			{% empty %}
+			<div class="text-center py-12 text-slate-500">
+				<p>No transactions found</p>
+			</div>
+			{% endfor %}
+		</div>
+
+		<!-- Load More Button -->
+		<div class="pt-8 text-center">
+			<button
+				id="load-more-btn"
+				class="px-8 py-3 border border-outline-variant text-slate-400 font-bold rounded-full hover:bg-slate-100 hover:text-primary transition-all"
+				onclick="loadMoreTransactions()"
+				{% if transaction_count <= paginate_by %}style="display:none;"{% endif %}
+			>
+				<span id="btn-text">Load More Entries</span>
+				<span id="btn-loader" class="hidden ml-2">
+					<span class="material-symbols-outlined animate-spin inline">refresh</span>
+				</span>
+			</button>
+		</div>
+	</section>
+</div>
+{% endblock %}

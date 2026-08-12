@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="px-12 py-10 space-y-12 max-w-7xl mx-auto">
+	<!-- Hero Header Section -->
+	<section
+		class="flex flex-col md:flex-row md:items-end justify-between gap-8"
+	>
+		<div class="max-w-2xl">
+			<h3
+				class="text-5xl font-extrabold text-blue-950 dark:text-white leading-tight"
+			>
+				Taxonomy of Wealth.
+			</h3>
+			<p
+				class="text-xl text-on-surface-variant mt-4 font-light leading-relaxed"
+			>
+				Organize your capital flow with precision. Define the origins of
+				your income and the destinations of your capital.
+			</p>
+		</div>
+		<div class="flex gap-4">
+			<button
+				class="px-8 py-4 bg-surface-container-highest rounded-xl text-primary font-bold hover:bg-surface-container-high transition-all flex items-center gap-3"
+			>
+				<span class="material-symbols-outlined" data-icon="filter_list"
+					>filter_list</span
+				>
+				Filter Views
+			</button>
+			<button
+				class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:opacity-90 transition-all flex items-center gap-3 shadow-xl shadow-primary/20 create-category-item"
+			>
+				<span class="material-symbols-outlined" data-icon="add"
+					>add</span
+				>
+				Create Category
+			</button>
+		</div>
+	</section>
+	<!-- Search and Contextual Control -->
+	<section class="bg-surface-container-low rounded-3xl p-8">
+		<div class="relative w-full">
+			<span
+				class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-[45%] text-slate-400"
+				data-icon="search"
+				>search</span
+			>
+			<input
+				id="category-search"
+				class="w-full bg-surface-container-lowest border-none h-16 pl-16 pr-8 rounded-2xl text-lg font-body focus:ring-2 focus:ring-primary/10 placeholder-slate-400"
+				placeholder="Search by name, code or ledger type..."
+				type="text"
+			/>
+		</div>
+	</section>
+	<!-- Category Grid: The Editorial Layout -->
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-12" id="category-lists">
+		<!-- Income Column -->
+		<div class="space-y-8">
+			<div class="flex items-center justify-between px-2">
+				<div class="flex items-center gap-3">
+					<span class="w-2 h-8 bg-tertiary-fixed rounded-full"></span>
+					<h4 class="text-2xl font-bold text-blue-950">
+						Inward Flow
+					</h4>
+				</div>
+				<span
+					class="text-sm font-label text-on-tertiary-container bg-tertiary-fixed/20 py-1 px-4 rounded-full font-bold"
+					>{{ income_categories|length }} Active Categories</span
+				>
+			</div>
+			<div class="grid gap-4">
+				{% for inc_cat in income_categories %}
+				<div
+					class="group bg-surface-container-lowest p-6 rounded-3xl flex items-center justify-between hover:scale-[1.02] transition-all duration-300"
+				>
+					<div class="flex items-center gap-6">
+						<div
+							class="w-16 h-16 bg-tertiary-fixed/10 rounded-2xl flex items-center justify-center text-on-tertiary-container group-hover:bg-tertiary-fixed/20 transition-colors"
+						>
+							<span
+								class="material-symbols-outlined text-3xl"
+								data-icon="savings"
+								>savings</span
+							>
+						</div>
+						<div>
+							<h5 class="text-xl font-bold text-blue-900">
+								{{ inc_cat.transaction_name }}
+							</h5>
+							<p class="text-sm text-slate-500 font-label">
+								{{ inc_cat }}
+							</p>
+						</div>
+					</div>
+					<div
+						class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+					>
+						<button
+							class="p-3 text-slate-400 hover:text-primary transition-colors"
+						>
+							<span
+								class="material-symbols-outlined edit-category-btn"
+								data-icon="edit"
+								id="edit-category-btn"
+								data-id="{{ inc_cat.id }}"
+								data-name="{{ inc_cat.transaction_name }}"
+								data-type="{{ 'income' }}"
+								>edit</span
+							>
+						</button>
+						<button
+							class="p-3 text-slate-400 hover:text-error transition-colors"
+						>
+							<span
+								class="material-symbols-outlined"
+								data-icon="delete"
+								>delete</span
+							>
+						</button>
+					</div>
+				</div>
+				{% empty %}
+				<div class="text-center py-8 text-slate-400 font-label">
+					No income categories match your search.
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+		<!-- Expense Column -->
+		<div class="space-y-8">
+			<div class="flex items-center justify-between px-2">
+				<div class="flex items-center gap-3">
+					<span class="w-2 h-8 bg-error rounded-full"></span>
+					<h4 class="text-2xl font-bold text-blue-950">
+						Outward Flow
+					</h4>
+				</div>
+				<span
+					class="text-sm font-label text-error bg-error-container/20 py-1 px-4 rounded-full font-bold"
+					>{{ expense_categories|length }} Active Categories</span
+				>
+			</div>
+			<div class="grid gap-4">
+				{% for ext_cat in expense_categories %}
+				<div
+					class="group bg-surface-container-lowest p-6 rounded-3xl flex items-center justify-between hover:scale-[1.02] transition-all duration-300"
+				>
+					<div class="flex items-center gap-6">
+						<div
+							class="w-16 h-16 bg-error-container/10 rounded-2xl flex items-center justify-center text-error group-hover:bg-error-container/20 transition-colors"
+						>
+							<span
+								class="material-symbols-outlined text-3xl"
+								data-icon="receipt_long"
+								>receipt_long</span
+							>
+						</div>
+						<div>
+							<h5 class="text-xl font-bold text-blue-900">
+								{{ ext_cat.transaction_name }}
+							</h5>
+							<p class="text-sm text-slate-500 font-label">
+								{{ ext_cat }}
+							</p>
+						</div>
+					</div>
+					<div
+						class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+					>
+						<button
+							class="p-3 text-slate-400 hover:text-primary transition-colors"
+						>
+							<span
+								class="material-symbols-outlined edit-category-btn"
+								data-icon="edit"
+								id="edit-category-btn"
+								data-id="{{ ext_cat.id }}"
+								data-name="{{ ext_cat.transaction_name }}"
+								data-type="{{ 'expense' }}"
+								>edit</span
+							>
+						</button>
+						<button
+							class="p-3 text-slate-400 hover:text-error transition-colors"
+						>
+							<span
+								class="material-symbols-outlined"
+								data-icon="delete"
+								>delete</span
+							>
+						</button>
+					</div>
+				</div>
+				{% empty %}
+				<div class="text-center py-8 text-slate-400 font-label">
+					No income categories match your search.
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+	<!-- Contextual Insight (Bento Element) -->
+	<section class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-20">
+		<div
+			class="md:col-span-2 bg-blue-950 text-white rounded-[2rem] p-10 flex flex-col justify-between overflow-hidden relative"
+		>
+			<div class="relative z-10">
+				<h4 class="text-3xl font-bold mb-4">Master Ledger Controls</h4>
+				<p class="text-blue-200 max-w-md text-lg">
+					Manage how your categories interact with tax reporting and
+					automatic tagging algorithms.
+				</p>
+			</div>
+			<div class="relative z-10 mt-12 flex gap-4">
+				<button
+					class="bg-white text-blue-950 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+				>
+					Tax Settings
+				</button>
+				<button
+					class="border border-blue-800 text-blue-100 px-6 py-3 rounded-xl font-bold hover:bg-blue-900 transition-colors"
+				>
+					Automation Rules
+				</button>
+			</div>
+			<!-- Abstract Background Pattern -->
+			<div
+				class="absolute -right-10 -bottom-10 w-64 h-64 bg-primary-container rounded-full blur-[80px] opacity-50"
+			></div>
+		</div>
+		<div
+			class="bg-tertiary-fixed text-on-tertiary-fixed rounded-[2rem] p-10 flex flex-col items-center justify-center text-center"
+		>
+			<span
+				class="material-symbols-outlined text-6xl mb-6"
+				data-icon="insights"
+				>insights</span
+			>
+			<h4 class="text-2xl font-bold mb-2">Clean Taxonomy</h4>
+			<p class="text-on-tertiary-fixed-variant opacity-70">
+				Merging 3 redundant categories could improve reporting clarity
+				by 14%.
+			</p>
+			<button
+				class="mt-8 text-on-tertiary-fixed font-bold underline underline-offset-8"
+			>
+				Run Audit
+			</button>
+		</div>
+	</section>
+	<!-- Category dialog: one reusable form for create + update -->
+	<dialog id="category-dialog" class="category-dialog">
+		{% comment %} <div class="dialog-header">
+			<h2 id="dialog-title"></h2>
+			<button
+				type="button"
+				class="dialog-close"
+				onclick="categoryDialog.close()"
+			>
+				✕
+			</button>
+		</div>
+
+		<div class="dialog-body">
+			<form
+				method="post"
+				action="{% url 'kdda:association-categories' %}"
+				class="space-y-6"
+				id="category-form"
+			>
+				{% csrf_token %}
+				<input
+					type="hidden"
+					name="action"
+					id="form-action"
+					value="create"
+				/>
+				<input
+					type="hidden"
+					name="category_id"
+					id="form-category-id"
+					value=""
+				/>
+
+				<div class="space-y-2">
+					<label class="text-sm font-bold text-blue-950 px-1"
+						>Category Name</label
+					>
+					<input
+						name="transaction_name"
+						id="form-transaction-name"
+						class="w-full bg-surface-container-low border-none h-14 px-6 rounded-xl font-body focus:ring-2 focus:ring-primary/10 placeholder-slate-400"
+						placeholder="e.g. Consulting Fees"
+						type="text"
+						required
+					/>
+				</div>
+				<div class="space-y-2">
+					<label class="text-sm font-bold text-blue-950 px-1"
+						>Category Type</label
+					>
+					<select
+						name="transaction_type"
+						id="form-transaction-type"
+						class="w-full bg-surface-container-low border-none h-14 px-6 rounded-xl font-body focus:ring-2 focus:ring-primary/10"
+					>
+						<option value="income">Inward Flow (Income)</option>
+						<option value="expense">Outward Flow (Expense)</option>
+					</select>
+				</div>
+				<div class="pt-4 flex flex-col gap-3">
+					<button
+						class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg shadow-primary/20"
+						type="submit"
+					>
+						Save Category
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<div class="dialog-footer">
+			<button
+				class="btn-danger"
+				type="button"
+				onclick="categoryDialog.close()"
+			>
+				Cancel
+			</button>
+		</div> {% endcomment %}
+		{% include 'kdda/partials/_category_dialog_content.html' %}
+	</dialog>
+</div>
+{% endblock content %} {% block scripts %}
+<script>
+	const categoryDialog = document.querySelector("#category-dialog");
+	const nameInput = document.querySelector("#form-transaction-name");
+	const typeSelect = document.querySelector("#form-transaction-type");
+	const actionField = document.querySelector("#form-action");
+	const idField = document.querySelector("#form-category-id");
+	const searchInput = document.querySelector("#category-search");
+	const deleteForm = document.querySelector("#delete-form");
+	const deleteIdField = document.querySelector("#delete-category-id");
+	const loader = document.getElementById("loader-overlay");
+
+	// This must point at the actual grid, not a static reference that
+	// goes stale once we swap innerHTML below.
+	let listsWrapper = document.querySelector("#category-lists");
+
+	function openDialog({
+		title,
+		action,
+		id = "",
+		name = "",
+		type = "income",
+	}) {
+		document.querySelector("#dialog-title").textContent = title;
+		actionField.value = action;
+		idField.value = id;
+		nameInput.value = name;
+		typeSelect.value = type;
+		categoryDialog.showModal();
+	}
+
+	document
+		.querySelector(".create-category-item")
+		.addEventListener("click", () => {
+			openDialog({ title: "Create Category", action: "create" });
+		});
+
+	// Delegate from a stable ancestor (the section around #category-lists),
+	// since listsWrapper itself gets replaced on every search.
+	document.body.addEventListener("click", (event) => {
+		const editBtn = event.target.closest(".edit-category-btn");
+		const deleteBtn = event.target.closest(".delete-category-btn");
+
+		if (editBtn) {
+			openDialog({
+				title:
+					editBtn.dataset.type === "income"
+						? "Edit Income Category"
+						: "Edit Expense Category",
+				action: "update",
+				id: editBtn.dataset.id,
+				name: editBtn.dataset.name,
+				type: editBtn.dataset.type,
+			});
+		}
+
+		if (deleteBtn) {
+			if (confirm("Delete this category? This can't be undone.")) {
+				deleteIdField.value = deleteBtn.dataset.id;
+				deleteForm.submit();
+			}
+		}
+	});
+
+	function debounce(fn, delay) {
+		let timer;
+		return (...args) => {
+			clearTimeout(timer);
+			timer = setTimeout(() => fn(...args), delay);
+		};
+	}
+
+	async function runSearch(query) {
+		const url = new URL(window.location.href);
+		if (query) {
+			url.searchParams.set("q", query);
+		} else {
+			url.searchParams.delete("q");
+		}
+		window.history.replaceState({}, "", url);
+		loader.classList.remove("hidden");
+
+		const response = await fetch(url, {
+			headers: { "X-Requested-With": "XMLHttpRequest" },
+		});
+		if (!response.ok) return;
+
+		const html = await response.text();
+		loader.classList.add("hidden");
+
+		// The view still returns the FULL page. Parse it and pull out
+		// just #category-lists instead of injecting everything.
+		const parsedDoc = new DOMParser().parseFromString(html, "text/html");
+		const freshList = parsedDoc.querySelector("#category-lists");
+
+		if (freshList) {
+			listsWrapper.replaceWith(freshList);
+			listsWrapper = freshList;
+		}
+	}
+
+	searchInput.addEventListener(
+		"input",
+		debounce((event) => runSearch(event.target.value.trim()), 500),
+	);
+</script>
+{% endblock %}

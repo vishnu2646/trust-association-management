@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} {{ title }} {% endblock title %}
+{% block content %}
+<!-- Breadcrumbs / Page Header -->
+<div class="mb-12 max-w-4xl">
+	<nav class="flex text-slate-400 text-sm mb-4 gap-2 items-center">
+		<span>Transactions</span>
+		<span class="material-symbols-outlined text-xs">chevron_right</span>
+		<span class="text-primary font-semibold">Post {{ title }}</span>
+	</nav>
+	<h1 class="text-5xl font-extrabold text-blue-950 tracking-tight mb-4">
+		Record New {{ title }}
+	</h1>
+	<p class="text-lg text-slate-500 max-w-2xl leading-relaxed">
+		Ensure every Inward / Outward  is accounted for with high precision and visual
+		clarity for the Deaf and Dumb Trust auditing.
+	</p>
+</div>
+<!-- Bento Form Layout -->
+<form
+	class="max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-8"
+	method="POST"
+	{% if is_edit %}
+        action="{% url 'kdda:association-transaction-update' transaction.id %}"
+    {% else %}
+        action="{% url 'kdda:association-transaction-add' transaction_type %}"
+    {% endif %}
+>
+	{% csrf_token %}
+	<!-- Left Column: Amount & Metadata -->
+	<div class="md:col-span-7 space-y-8">
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>id_card_2</span
+					>
+					Srno
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					type="text"
+					name="transaction_ref_no"
+					placeholder="e.g. Inc / Exp 001"
+					value="{{ transaction.transaction_ref_no }}"
+				/>
+			</div>
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>money</span
+					>
+					{{ title }} Name
+				</label>
+				<select
+					class="w-full bg-slate-50 border-none rounded-xl py-4 px-5 text-blue-950"
+					name="title"
+				>
+					{% for category in categoriesList %}
+						<option
+							value="{{ category.transaction_name }}"
+							{% if transaction.title == category.transaction_name %}
+								selected
+							{% endif %}
+						>
+							{{ category.transaction_name }}
+						</option>
+					{% endfor %}
+				</select>
+			</div>
+		</div>
+		<!-- Amount Section -->
+		<div
+			class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm border border-slate-100/50"
+		>
+			<label
+				class="block text-slate-400 font-semibold uppercase tracking-widest text-xs mb-6"
+				>Transaction Amount</label
+			>
+			<div
+				class="flex items-baseline gap-4 border-b-2 border-slate-100 focus-within:border-error transition-colors pb-4"
+			>
+				<span class="text-4xl font-light text-slate-400">$</span>
+				<input
+					class="w-full text-7xl font-['Manrope'] font-bold bg-transparent border-none focus:ring-0 placeholder:text-slate-100 text-error"
+					placeholder="0.00"
+					type="number"
+					name="amount"
+					value="{{ transaction.amount }}"
+				/>
+			</div>
+			<div
+				class="mt-6 flex items-center gap-3 text-slate-400 bg-surface-container-low px-4 py-2 rounded-full w-fit"
+			>
+				<span class="material-symbols-outlined text-sm">info</span>
+				<span class="text-sm font-medium"
+					>Deducted from Operations Budget</span
+				>
+			</div>
+		</div>
+		<!-- Category & Date Grid -->
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+			<!-- Date Picker -->
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>calendar_today</span
+					>
+					Date of {{ title }}
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					type="date"
+					name="transaction_date"
+					value="{{ transaction.transaction_date|date:'Y-m-d' }}"
+				/>
+			</div>
+			<!-- Payee -->
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>person</span
+					>
+					Payee
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					placeholder="e.g. Acme Corp"
+					type="text"
+					name="transaction_by"
+					value="{{ transaction.transaction_by }}"
+				/>
+			</div>
+		</div>
+		<!-- Description -->
+		<div class="bg-surface-container-low p-8 rounded-3xl">
+			<label
+				class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+			>
+				<span class="material-symbols-outlined text-blue-900"
+					>description</span
+				>
+				Description
+			</label>
+			<textarea
+				class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm resize-none"
+				placeholder="Brief details about this expenditure..."
+				rows="4"
+				name="details"
+			>{{ transaction.details|default:'' }}</textarea>
+		</div>
+	</div>
+	<!-- Right Column: Visual Category Selector & CTA -->
+	<div class="md:col-span-5 space-y-8">
+		<!-- Category Selector (Deaf/Dumb Friendly Icons) -->
+		<div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+			<div class="flex justify-between items-center mb-6">
+				<h3
+					class="text-blue-950 font-bold text-xl flex items-center gap-2"
+				>
+					<span class="material-symbols-outlined">category</span>
+					{{ title }} Category
+				</h3>
+				<button
+					class="text-blue-600 hover:text-blue-800 text-sm font-bold flex items-center gap-1 transition-colors"
+					type="button"
+					onclick="openDialog()"
+				>
+					<span class="material-symbols-outlined text-base"
+						>add_circle</span
+					>
+					New
+				</button>
+			</div>
+			<div class="bg-surface-container-low p-8 rounded-3xl my-3">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined">
+						credit_card
+					</span>
+					Transaction reason
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					placeholder="e.g. Transaction By"
+					type="text"
+					name="transaction_reason"
+					value="{{ transaction.transaction_reason }}"
+				/>
+			</div>
+			<!-- Dropdown Fallback for accessibility -->
+			<div class="mt-6 pt-6 border-t border-slate-100">
+				<select
+					id="transaction_mode"
+					class="w-full bg-slate-50 border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 font-medium"
+					name="transaction_mode"
+				>
+					<option value="">Select {{ title }} Mode...</option>
+					{% for mode in modes %}
+					<option
+						value="{{ mode.id }}"
+						{% if transaction.transaction_mode_id == mode.id %}
+							selected
+						{% endif %}
+					>
+						{{ mode.mode }}
+					</option>
+					{% endfor %}
+				</select>
+			</div>
+		</div>
+		<!-- Bank Details -->
+		<div
+			class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"
+			id="bank_details"
+		>
+			<div class="flex justify-between items-center mb-6">
+				<h3
+					class="text-blue-950 font-bold text-xl flex items-center gap-2"
+				>
+					<span class="material-symbols-outlined"
+						>assured_workload</span
+					>
+					Bank Details
+				</h3>
+			</div>
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>assured_workload</span
+					>
+					Bank Name
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					placeholder="e.g. Acme Corp"
+					type="text"
+					name="bank_name"
+					value="{{ transaction.bank_transaction.bank_name|default:'' }}"
+				/>
+			</div>
+			<div class="bg-surface-container-low p-8 rounded-3xl my-4">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>id_card</span
+					>
+					Cheque or DD Number
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					placeholder="e.g. Acme Corp"
+					type="text"
+					name="bank_transaction_id"
+					value="{{ transaction.bank_transaction.bank_transaction_id|default:'' }}"
+				/>
+			</div>
+			<div class="bg-surface-container-low p-8 rounded-3xl">
+				<label
+					class="flex items-center gap-2 text-slate-600 font-bold mb-4"
+				>
+					<span class="material-symbols-outlined text-blue-900"
+						>calendar_today</span
+					>
+					Date of {{ title }} At Bank
+				</label>
+				<input
+					class="w-full bg-white border-none rounded-xl py-4 px-5 text-blue-950 focus:ring-2 focus:ring-blue-950 shadow-sm"
+					type="date"
+					name="bank_transaction_date"
+					value="{{ transaction.bank_transaction.bank_transaction_date|date:'Y-m-d' }}"
+				/>
+			</div>
+		</div>
+		<!-- Receipt Upload -->
+		<div class="bg-blue-950 p-8 rounded-3xl text-white">
+			<div class="flex justify-between items-start mb-6">
+				<div>
+					<h4 class="font-bold text-lg">Attachment</h4>
+					<p class="text-blue-300 text-sm">Scan or upload receipt</p>
+				</div>
+				<span class="material-symbols-outlined text-blue-300"
+					>receipt</span
+				>
+			</div>
+			<button
+				class="w-full border-2 border-dashed border-blue-800 rounded-2xl py-10 flex flex-col items-center justify-center hover:bg-blue-900 transition-colors"
+				type="button"
+			>
+				<span class="material-symbols-outlined text-4xl mb-2"
+					>upload_file</span
+				>
+				<span class="text-sm font-medium">Click to upload image</span>
+			</button>
+		</div>
+		<!-- Post Action -->
+		<div class="pt-4">
+			<button
+				class="w-full bg-error text-white py-6 rounded-2xl text-xl font-['Manrope'] font-extrabold shadow-xl shadow-error/20 flex items-center justify-center gap-4 hover:brightness-110 transition-all active:scale-[0.98]"
+				type="submit"
+			>
+				{% if is_edit %} Update {% else %} Post {% endif %} {{ title }} <span class="material-symbols-outlined">send</span>
+			</button>
+			<p
+				class="text-center text-slate-400 text-sm mt-6 flex items-center justify-center gap-2"
+			>
+				<span class="material-symbols-outlined text-sm">lock</span>
+				Secure ledger entry encrypted
+			</p>
+		</div>
+	</div>
+</form>
+<!-- Bottom Spacer -->
+<div class="h-20"></div>
+
+<dialog id="category-dialog" class="category-dialog">
+{% include 'kdda/partials/_category_dialog_content.html' %}
+</dialog>
+{% endblock content %}
+{% block scripts %}
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+		const modeElement = document.querySelector("#transaction_mode");
+		const bankDetails = document.querySelector("#bank_details");
+
+		function toggleBankDetails(event) {
+			const value = modeElement.value;
+
+			if (!["1", ""].includes(value)) {
+				bankDetails.classList.remove("hidden");
+			} else {
+				bankDetails.classList.add("hidden");
+			}
+		}
+
+		// Initial state
+		toggleBankDetails();
+
+		// On change
+		modeElement.addEventListener("change", toggleBankDetails);
+	});
+</script>
+
+<script>
+    function openDialog() {
+        const dialogElement = document.querySelector("#category-dialog");
+
+        if (dialogElement) {
+            dialogElement.showModal();
+        }
+    }
+
+    function closeDialog() {
+        const dialogElement = document.querySelector("#category-dialog");
+
+        if (dialogElement) {
+            dialogElement.close();
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% load humanize %}
+<div
+	class="grid grid-cols-12 items-center bg-surface-container-lowest p-6 rounded-xl hover:bg-slate-50 transition-colors group"
+>
+	<div class="col-span-2">
+		<p class="font-bold text-primary">
+			{{ transaction.transaction_date|date:"M j, Y" }}
+		</p>
+		<p class="text-xs text-slate-400">
+			{{ transaction.transaction_date|time:"h:i A" }}
+		</p>
+	</div>
+	<div class="col-span-4 flex items-center gap-4">
+		<div
+			class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container"
+		>
+			<span class="material-symbols-outlined">shopping_bag</span>
+		</div>
+		<div>
+			<h4 class="font-bold text-primary">{{ transaction.title }}</h4>
+			<span
+				class="text-xs font-semibold px-2 py-1 bg-surface-container text-slate-500 rounded uppercase"
+			>
+				{{ transaction.get_transaction_type_display }}
+			</span>
+		</div>
+	</div>
+	{% if transaction.transaction_type == 'income' %}
+	<div class="col-span-3 text-right">
+		<p class="text-xl font-black text-on-tertiary-container">
+			+₹{{ transaction.amount|floatformat:2|intcomma }}
+		</p>
+	</div>
+	{% else %}
+	<div class="col-span-3 text-right">
+		<p class="text-xl font-black text-error">
+			-₹{{ transaction.amount|floatformat:2|intcomma }}
+		</p>
+	</div>
+	{% endif %}
+	<div
+		class="col-span-3 flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+	>
+		<a
+			href="{% url 'kdda:association-transaction-update' transaction.id %}"
+			class="p-2 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-primary transition-colors"
+		>
+			<span class="material-symbols-outlined">edit</span>
+		</a>
+		<a
+			href="{% url 'kdda:association-transaction-delete' transaction.id %}"
+		>
+			<button
+				type="button"
+				class="p-2 hover:bg-error-container/20 rounded-lg text-slate-400 hover:text-error transition-colors"
+			>
+				<span class="material-symbols-outlined">delete</span>
+			</button>
+		</a>
+	</div>
+</div>
